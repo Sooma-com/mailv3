@@ -51,6 +51,34 @@ EOQ,
                 ':user' => $username,
                 ':domain' => $domain,
         ]);
+        if (!$result || (!$result['recovery_email'] && !$result['recovery_phone'])) {
+            $result = $this->db_query_row(<<<EOQ
+SELECT
+ recovery_email.value AS recovery_email,
+ recovery_phone.value AS recovery_phone
+FROM
+ (
+  SELECT horde_prefs.pref_uid, convert_from(pref_value, 'utf-8') AS value
+  FROM horde_prefs
+  WHERE
+   pref_uid = LOWER(:user) || '@' || LOWER(:domain)
+   AND pref_name = 'alternate_email'
+  ) AS recovery_email
+ FULL JOIN (
+  SELECT
+   horde_prefs.pref_uid,
+   convert_from(pref_value, 'utf-8') AS value
+   from horde_prefs
+   where
+    pref_uid = LOWER(:user) || '@' || LOWER(:domain)
+    AND pref_name = 'recovery_phone'
+ ) AS recovery_phone on recovery_email.pref_uid = recovery_phone.pref_uid
+EOQ,
+            [
+                ':user' => $username,
+                ':domain' => $domain,
+            ]);
+        }
         if (!$result) return [null, null, true];
         $result = array_values($result);
         $result[] = true;
