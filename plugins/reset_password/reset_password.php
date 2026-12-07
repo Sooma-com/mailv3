@@ -152,7 +152,8 @@ class reset_password extends rcube_plugin
     }
     public function password_recovery_confirm_contact($args) {
         $params = rcube_utils::request2param(rcube_utils::INPUT_POST);
-        foreach (['user', 'recovery_email', 'recovery_phone'] as $key) if (!isset($params[$key])) $this->ajax_error(sprintf('%s param is required', $key));
+        foreach (['user'] as $key) if (!isset($params[$key])) $this->ajax_error(sprintf('%s param is required', $key));
+        if (!isset($params['recovery_email']) && !isset($params['recovery_phone'])) $this->ajax_error('At least one recovery contact is required');
         foreach (['recovery_email', 'recovery_phone'] as $key) if (empty($params[$key])) unset($params[$key]);
         if (!isset($params['recovery_email']) && !isset($params['recovery_phone'])) $this->ajax_error('At least one recovery contact is required');
         $user = explode('@', $params['user']);
@@ -193,6 +194,7 @@ class reset_password extends rcube_plugin
         $url_args = [
             'code' => $code,
             'recovered_mail' => $email,
+            'recovered_email' => $email,
         ];
         if ($recovery_email) $url_args['email'] = $recovery_email;
         if ($recovery_phone) $url_args['telephone'] = $recovery_phone;

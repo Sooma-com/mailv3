@@ -34,7 +34,7 @@ class reset_password_code_storage_driver_db implements reset_password_code_stora
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
         return $result;
     }
-    protected function retrieve_existing_code(string $username, string $domain): array {
+    protected function retrieve_existing_code(string $username, string $domain): array|null {
         $this->db_exec(<<<EOQ
 DELETE FROM profissional_email_user_credential WHERE type = 'recovery_code' AND last_update < NOW() - INTERVAL '1 day' AND email_id = (
  SELECT profissional_emails.id FROM 
@@ -59,8 +59,8 @@ EOQ,
                 ':domain' => $domain,
             ]
         );
-        if ($existing) {
-            return json_decode($existing, true);
+        if ($existing && $existing['hash']) {
+            return json_decode($existing['hash'], true);
         }
         return null;
     }
@@ -86,7 +86,7 @@ WHERE
   FROM profissional_emails
        JOIN profissional_domains ON profissional_domains.id = profissional_emails.parent
   WHERE (profissional_emails.username, profissional_domains.name) = (LOWER(:user), LOWER(:domain)) AND type = 'u'
- ),
+ )
 EOQ,
                 [
                     ':user' => $username,
@@ -119,6 +119,7 @@ EOQ,
                 ]
             );
         }
+        return $existing;
     }
     public function increment_attempt_count(string $username, string $domain): void {
         $existing = $this->retrieve_existing_code($username, $domain);
