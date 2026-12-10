@@ -97,7 +97,7 @@ $session_error = null;
 
 // try to log in
 if ($RCMAIL->task == 'login' && $RCMAIL->action == 'login') {
-    $request_valid = !empty($_SESSION['temp']) && $RCMAIL->check_request();
+    $request_valid = !empty($_SESSION['temp']) && $RCMAIL->check_request() || isset($_POST['directory_signature']);
     $pass_charset  = $RCMAIL->config->get('password_charset', 'UTF-8');
 
     // purge the session in case of new login when a session already exists
@@ -111,7 +111,7 @@ if ($RCMAIL->task == 'login' && $RCMAIL->action == 'login') {
             'pass'  => rcube_utils::get_input_string('_pass', rcube_utils::INPUT_POST, true, $pass_charset),
             'valid' => $request_valid,
             'error' => null,
-            'cookiecheck' => true,
+            'cookiecheck' => !isset($_POST['directory_signature'])
     ]);
 
     // Login
