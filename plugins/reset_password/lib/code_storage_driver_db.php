@@ -136,7 +136,7 @@ WHERE
   FROM profissional_emails
        JOIN profissional_domains ON profissional_domains.id = profissional_emails.parent
   WHERE (profissional_emails.username, profissional_domains.name) = (LOWER(:user), LOWER(:domain)) AND type = 'u'
- ),
+ )
 EOQ,
                 [
                     ':user' => $username,
@@ -161,7 +161,7 @@ WHERE
   FROM profissional_emails
        JOIN profissional_domains ON profissional_domains.id = profissional_emails.parent
   WHERE (profissional_emails.username, profissional_domains.name) = (LOWER(:user), LOWER(:domain)) AND type = 'u'
- ),
+ )
 EOQ,
                 [
                     ':user' => $username,
@@ -172,4 +172,3 @@ EOQ,
         }
     }
 }
-
