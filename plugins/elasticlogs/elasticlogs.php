@@ -547,6 +547,6 @@ EOQ, $index, static::escape_esql_string($date_from), static::escape_esql_string(
     }
     public function set_env_message_id(array $args): void
     {
-        $this->rc->output->set_env('elasticlogs.message_id', strtr($args['headers']->get('message-id'), ['<' => '', '>' => '']));
+        if ($args['headers']->get('message-id')) $this->rc->output->set_env('elasticlogs.message_id', strtr($args['headers']->get('message-id'), ['<' => '', '>' => '']));
     }
 }
