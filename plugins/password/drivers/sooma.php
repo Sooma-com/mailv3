@@ -140,7 +140,7 @@ class rcube_sooma_password
         }
 
         try {
-            $stmt = $pdo->prepare("UPDATE profissional_email_users SET password = :password WHERE email_id = :email_id");
+            $stmt = $pdo->prepare("UPDATE profissional_email_users SET password = :password, must_change_password = false WHERE email_id = :email_id");
             $stmt->bindParam(':email_id', $email_id);
             $stmt->bindParam(':password', $new_password_hash);
             $stmt->execute();
