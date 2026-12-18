@@ -17,6 +17,7 @@ class sooma extends rcube_plugin
     private const SESSION_THEME_LOGO = 'sooma_theme_logo';
     private const SESSION_THEME_HIGHLIGHT = 'sooma_theme_highlight';
     private const SESSION_THEME_TOPBAR = 'sooma_theme_topbar';
+    private const SESSION_REDIRECTED_TO_CHANGE_PASSWORD = 'sooma_must_change_password';
     private const DIRECTORY_TIMEOUT_SEC = 5;
 
     public $rc;
@@ -31,12 +32,98 @@ class sooma extends rcube_plugin
         $this->add_hook('html_editor', [$this, 'html_editor']);
         $this->add_hook('storage_connect', [$this, 'storage_connect']);
         $this->add_hook('ready', [$this, 'ready']);
+        $this->add_hook('login_after', [$this, 'check_must_change_password']);
+        $this->add_hook('startup', [$this, 'alert_must_change_password']);
         $this->include_script('js/editor_toolbar.js');
 
         $this->rc->load_language(null, [], ['list' => 'Lista']);
         $this->configuration_override();
     }
 
+    public function alert_must_change_password($args) {
+        if ($args['task'] == 'settings'
+            && strpos($args['action'], 'plugin.password') !== false
+            && empty($rcmail->output->ajax_call)) {
+
+            if ($this->must_change_password()) {
+                $this->rc->output->show_message($this->gettext('mustchangepassword'), 'warning', null, true, 15); 
+            }
+        }
+    }
+    public function check_must_change_password($args) {
+        if ($this->must_change_password()) {
+            $_SESSION[self::SESSION_REDIRECTED_TO_CHANGE_PASSWORD] = true;
+            return ['_task' => 'settings', '_action' => 'plugin.password'];
+        }
+        return $args;
+    }
+    private function must_change_password() {
+        if (!function_exists('curl_init')) {
+            $this->log_directory_error('the curl extension is not available');
+            return false;
+        }
+
+        $address = $this->rc->config->get('sooma_directory_address', '');
+        if ($address === false) {
+            return false;
+        }
+        if (!is_string($address) || !preg_match('/^[A-Za-z0-9._-]+(?::\d{1,5})?$/', $address)) {
+            $this->log_directory_error('sooma_directory_address is missing or invalid');
+            return false;
+        }
+
+        $url = 'http://' . $address . '/directory/user/' . $this->rc->get_user_name() . '/must_change_password/';
+        $ch = curl_init($url);
+        if ($ch === false) {
+            $this->log_directory_error('failed to initialize GET ' . $url);
+            return null;
+        }
+
+        curl_setopt_array($ch, [
+            CURLOPT_HTTPGET => true,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_CONNECTTIMEOUT => self::DIRECTORY_TIMEOUT_SEC,
+            CURLOPT_TIMEOUT => self::DIRECTORY_TIMEOUT_SEC,
+            CURLOPT_HTTPHEADER => ['Accept: application/json', 'X-Real-IP: 10.5.2.47'],
+        ]);
+
+        $body = curl_exec($ch);
+        if ($body === false) {
+            $error = curl_error($ch);
+            curl_close($ch);
+            $this->log_directory_error('GET ' . $url . ' failed: ' . $error);
+            return false;
+        }
+
+        $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        if ($status < 200 || $status >= 300) {
+            $this->log_directory_error('GET ' . $url . ' returned HTTP ' . $status);
+            return false;
+        }
+
+        $response = json_decode($body, true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->log_directory_error('GET ' . $url . ' failed to decode JSON: ' . json_last_error_msg());
+            return false;
+        }
+
+        if (!is_array($response) || ($response['success'] ?? null) !== true) {
+            $this->log_directory_error('GET ' . $url . ' returned an unsuccessful response');
+            return false;
+        }
+
+        $data = $response['data'] ?? null;
+        if (
+            !is_array($data)
+            || !isset($data['must_change_password']) || !is_bool($data['must_change_password'])
+        ) {
+            $this->log_directory_error('GET ' . $url . ' returned malformed theme data');
+            return null;
+        }
+        return $data['must_change_password'];
+    }
     public function ready($args)
     {
         $domain = $this->theme_domain();
@@ -104,7 +191,7 @@ class sooma extends rcube_plugin
     private function directory_theme($domain)
     {
         if (!function_exists('curl_init')) {
-            $this->log_theme_error('the curl extension is not available');
+            $this->log_directory_error('the curl extension is not available');
             return null;
         }
 
@@ -113,14 +200,14 @@ class sooma extends rcube_plugin
             return null;
         }
         if (!is_string($address) || !preg_match('/^[A-Za-z0-9._-]+(?::\d{1,5})?$/', $address)) {
-            $this->log_theme_error('sooma_directory_address is missing or invalid');
+            $this->log_directory_error('sooma_directory_address is missing or invalid');
             return null;
         }
 
         $url = 'http://' . $address . '/directory/theme/' . rawurlencode($domain) . '/';
         $ch = curl_init($url);
         if ($ch === false) {
-            $this->log_theme_error('failed to initialize GET ' . $url);
+            $this->log_directory_error('failed to initialize GET ' . $url);
             return null;
         }
 
@@ -137,25 +224,25 @@ class sooma extends rcube_plugin
         if ($body === false) {
             $error = curl_error($ch);
             curl_close($ch);
-            $this->log_theme_error('GET ' . $url . ' failed: ' . $error);
+            $this->log_directory_error('GET ' . $url . ' failed: ' . $error);
             return null;
         }
 
         $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
         if ($status < 200 || $status >= 300) {
-            $this->log_theme_error('GET ' . $url . ' returned HTTP ' . $status);
+            $this->log_directory_error('GET ' . $url . ' returned HTTP ' . $status);
             return null;
         }
 
         $response = json_decode($body, true);
         if (json_last_error() !== JSON_ERROR_NONE) {
-            $this->log_theme_error('GET ' . $url . ' failed to decode JSON: ' . json_last_error_msg());
+            $this->log_directory_error('GET ' . $url . ' failed to decode JSON: ' . json_last_error_msg());
             return null;
         }
 
         if (!is_array($response) || ($response['success'] ?? null) !== true) {
-            $this->log_theme_error('GET ' . $url . ' returned an unsuccessful response');
+            $this->log_directory_error('GET ' . $url . ' returned an unsuccessful response');
             return null;
         }
 
@@ -167,19 +254,19 @@ class sooma extends rcube_plugin
             || !isset($data['colors']['highlight']) || !is_string($data['colors']['highlight'])
             || !isset($data['colors']['topbar']) || !is_string($data['colors']['topbar'])
         ) {
-            $this->log_theme_error('GET ' . $url . ' returned malformed theme data');
+            $this->log_directory_error('GET ' . $url . ' returned malformed theme data');
             return null;
         }
 
         return $data;
     }
 
-    private function log_theme_error($message)
+    private function log_directory_error($message)
     {
         rcube::raise_error([
             'code' => 600,
             'type' => 'php',
-            'message' => 'sooma: directory theme request failed: ' . $message,
+            'message' => 'sooma: directory request failed: ' . $message,
         ], true, false);
     }
 
