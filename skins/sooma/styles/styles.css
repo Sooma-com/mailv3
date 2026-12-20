@@ -510,10 +510,10 @@ optgroup {
 .fa-utility-fill,
 .fa-whiteboard,
 .fa)::before {
-  content: var(--fa)/"";
+  content: var(--fa) / "";
 }
 
-@supports not (content: ""/"") {
+@supports not (content: "" / "") {
   :is(.fas,
   .fass,
   .far,
@@ -595,7 +595,7 @@ optgroup {
   font-feature-settings: "ss01";
 }
 
-@supports not (content: ""/"") {
+@supports not (content: "" / "") {
   :is(.fad,
   .fa-duotone,
   .fadr,
@@ -20142,20 +20142,20 @@ body:not(.task-login):not(.task-xcalendar) > #layout {
   --column-width-list: 1fr;
   --column-width-content: 2fr;
   display: grid;
-  grid-template: "menu    menu    menu   " 8rem "sidebar list    content" auto/var(--column-width-sidebar) var(--column-width-list) var(--column-width-content);
+  grid-template: "menu    menu    menu   " 8rem "sidebar list    content" auto / var(--column-width-sidebar) var(--column-width-list) var(--column-width-content);
   width: 100vw;
   height: 100vh;
   overflow: hidden;
 }
 body:not(.task-login):not(.task-xcalendar) > #layout:not(:has(#layout-list)) {
-  grid-template: "menu    menu    menu   " 8rem "sidebar content content" auto/var(--column-width-sidebar) var(--column-width-list) var(--column-width-content);
+  grid-template: "menu    menu    menu   " 8rem "sidebar content content" auto / var(--column-width-sidebar) var(--column-width-list) var(--column-width-content);
 }
 body:not(.task-login):not(.task-xcalendar) > #layout > #layout-menu {
   width: 100%;
   height: 100%;
   grid-area: menu;
   display: grid;
-  grid-template: "logo       taskmenu  " 4.625rem "localmenu  localmenu " 1fr/228px minmax(0, 1fr);
+  grid-template: "logo       taskmenu  " 4.625rem "localmenu  localmenu " 1fr / 228px minmax(0, 1fr);
 }
 body:not(.task-login):not(.task-xcalendar) > #layout > #layout-menu .popover-header {
   display: flex;
@@ -20271,7 +20271,7 @@ body:not(.task-login):not(.task-xcalendar) > #layout > #layout-menu #taskmenu #s
 body:not(.task-login):not(.task-xcalendar) > #layout > #layout-menu #taskmenu #sooma-profile-dialog .sooma-profile-dialog-row-1 {
   padding: 0.75rem;
   display: grid;
-  grid-template: "profile-image identity identity" 1fr "profile-image settings upgrade" min-content/min-content 1fr;
+  grid-template: "profile-image identity identity" 1fr "profile-image settings upgrade" min-content / min-content 1fr;
   gap: 0 0.75rem;
 }
 body:not(.task-login):not(.task-xcalendar) > #layout > #layout-menu #taskmenu #sooma-profile-dialog .sooma-profile-dialog-row-1 #sooma-profile-dialog-identity {
@@ -20363,7 +20363,7 @@ body:not(.task-login):not(.task-xcalendar) > #layout > #layout-menu #localmenu {
   grid-area: localmenu;
   background-color: var(--color-layout-header-localmenu-background);
   display: grid;
-  grid-template: "action-buttons mailtoolbar searchbar" 1fr/min-content minmax(0, 1fr) min-content;
+  grid-template: "action-buttons mailtoolbar searchbar" 1fr / min-content minmax(0, 1fr) min-content;
 }
 body:not(.task-login):not(.task-xcalendar) > #layout > #layout-menu #localmenu .action-buttons {
   display: inline-flex;
@@ -20788,7 +20788,7 @@ body:not(.task-login):not(.task-xcalendar) > #layout #layout-list .messagelist t
 }
 body:not(.task-login):not(.task-xcalendar) > #layout #layout-list .messagelist tr td.subject {
   display: grid;
-  grid-template: "from date" 1fr "subject subject" 1fr/1fr min-content;
+  grid-template: "from date" 1fr "subject subject" 1fr / 1fr min-content;
 }
 body:not(.task-login):not(.task-xcalendar) > #layout #layout-list .messagelist tr td.subject .fromto {
   grid-area: from;
@@ -20904,7 +20904,7 @@ body.task-mail.action-compose:not(:has(#layout-list)) > #layout {
   --column-width-sidebar: 1fr;
   --column-width-content: 3fr;
   display: grid;
-  grid-template: "menu    menu   " 8rem "content sidebar" auto/var(--column-width-content) var(--column-width-sidebar);
+  grid-template: "menu    menu   " 8rem "content sidebar" auto / var(--column-width-content) var(--column-width-sidebar);
   width: 100vw;
   height: 100vh;
   overflow: hidden;
@@ -20914,7 +20914,7 @@ body.task-mail.action-compose:not(:has(#layout-list)) > #layout #layout-menu {
   height: 100%;
   grid-area: menu;
   display: grid;
-  grid-template: "logo       taskmenu  " 4.625rem "localmenu  localmenu " 1fr/228px minmax(0, 1fr);
+  grid-template: "logo       taskmenu  " 4.625rem "localmenu  localmenu " 1fr / 228px minmax(0, 1fr);
 }
 body.task-mail.action-compose:not(:has(#layout-list)) > #layout #layout-menu .popover-header {
   display: flex;
@@ -21030,7 +21030,7 @@ body.task-mail.action-compose:not(:has(#layout-list)) > #layout #layout-menu #ta
 body.task-mail.action-compose:not(:has(#layout-list)) > #layout #layout-menu #taskmenu #sooma-profile-dialog .sooma-profile-dialog-row-1 {
   padding: 0.75rem;
   display: grid;
-  grid-template: "profile-image identity identity" 1fr "profile-image settings upgrade" min-content/min-content 1fr;
+  grid-template: "profile-image identity identity" 1fr "profile-image settings upgrade" min-content / min-content 1fr;
   gap: 0 0.75rem;
 }
 body.task-mail.action-compose:not(:has(#layout-list)) > #layout #layout-menu #taskmenu #sooma-profile-dialog .sooma-profile-dialog-row-1 #sooma-profile-dialog-identity {
@@ -21122,7 +21122,7 @@ body.task-mail.action-compose:not(:has(#layout-list)) > #layout #layout-menu #lo
   grid-area: localmenu;
   background-color: var(--color-layout-header-localmenu-background);
   display: grid;
-  grid-template: "action-buttons mailtoolbar searchbar" 1fr/min-content minmax(0, 1fr) min-content;
+  grid-template: "action-buttons mailtoolbar searchbar" 1fr / min-content minmax(0, 1fr) min-content;
 }
 body.task-mail.action-compose:not(:has(#layout-list)) > #layout #layout-menu #localmenu .action-buttons {
   display: inline-flex;
@@ -21604,10 +21604,10 @@ body.task-mail.action-compose:not(:has(#layout-list)) > #layout .compose-headers
   display: grid;
   grid-template-columns: subgrid;
   grid-template-rows: auto auto;
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
 }
 body.task-mail.action-compose:not(:has(#layout-list)) > #layout .compose-headers > .form-group.row > label {
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   grid-row: 1;
 }
 body.task-mail.action-compose:not(:has(#layout-list)) > #layout .compose-headers > .form-group.row > .col-10 {
@@ -21892,7 +21892,7 @@ body.task-mail.action-compose:not(:has(#layout-list)) > #layout #layout-sidebar 
 body.task-mail.action-compose:not(:has(#layout-list)) > #layout div#compose-content {
   height: 100%;
   display: grid;
-  grid-template: "form" 1fr "buttons" min-content/1fr;
+  grid-template: "form" 1fr "buttons" min-content / 1fr;
 }
 body.task-mail.action-compose:not(:has(#layout-list)) > #layout div#compose-content > .formcontent {
   grid-area: form;
@@ -21923,11 +21923,11 @@ body.task-mail.action-compose:not(:has(#layout-list)) > #layout div#compose-cont
 
 body.task-mail.action-show:not(:has(#layout-list)) > #layout,
 body.task-mail.action-get:not(:has(#layout-list)) > #layout {
-  grid-template: "menu    menu    menu   " 8rem "content content content" auto/var(--column-width-sidebar) var(--column-width-list) var(--column-width-content);
+  grid-template: "menu    menu    menu   " 8rem "content content content" auto / var(--column-width-sidebar) var(--column-width-list) var(--column-width-content);
 }
 body.task-mail.action-show:not(:has(#layout-list)):not(:has(#layout-menu)) > #layout,
 body.task-mail.action-get:not(:has(#layout-list)):not(:has(#layout-menu)) > #layout {
-  grid-template: "content content content" auto/var(--column-width-sidebar) var(--column-width-list) var(--column-width-content);
+  grid-template: "content content content" auto / var(--column-width-sidebar) var(--column-width-list) var(--column-width-content);
 }
 
 body.task-mail.action-get #layout-content.pdf > .header {
@@ -21956,7 +21956,7 @@ body.task-addressbook.action-add .formcontent .contact-header,
 body.task-addressbook.action-edit .formcontent .contact-header,
 body.task-addressbook.action-show .formcontent .contact-header {
   display: block grid;
-  grid-template: "photo head" 1fr/min-content 1fr;
+  grid-template: "photo head" 1fr / min-content 1fr;
 }
 body.task-addressbook.action-add .formcontent .contact-header #contactphoto,
 body.task-addressbook.action-edit .formcontent .contact-header #contactphoto,
@@ -22173,7 +22173,7 @@ body.task-addressbook.action-add .formcontent .address-form,
 body.task-addressbook.action-edit .formcontent .address-form,
 body.task-addressbook.action-show .formcontent .address-form {
   display: grid;
-  grid-template: "street street" 1fr "locality zipcode" 1fr "region country" 1fr/1fr 1fr;
+  grid-template: "street street" 1fr "locality zipcode" 1fr "region country" 1fr / 1fr 1fr;
 }
 body.task-addressbook.action-add .formcontent .address-form input.ff_street,
 body.task-addressbook.action-edit .formcontent .address-form input.ff_street,
@@ -22216,7 +22216,7 @@ body.task-xcalendar > #layout {
   --column-width-list: 1fr;
   --column-width-content: 1fr;
   display: grid;
-  grid-template: "menu" 8rem "content" auto/1fr;
+  grid-template: "menu" 8rem "content" auto / 1fr;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
@@ -22226,7 +22226,7 @@ body.task-xcalendar > #layout > #layout-menu {
   height: 100%;
   grid-area: menu;
   display: grid;
-  grid-template: "logo       taskmenu  " 4.625rem "localmenu  localmenu " 1fr/228px minmax(0, 1fr);
+  grid-template: "logo       taskmenu  " 4.625rem "localmenu  localmenu " 1fr / 228px minmax(0, 1fr);
 }
 body.task-xcalendar > #layout > #layout-menu .popover-header {
   display: flex;
@@ -22342,7 +22342,7 @@ body.task-xcalendar > #layout > #layout-menu #taskmenu #sooma-profile-dialog {
 body.task-xcalendar > #layout > #layout-menu #taskmenu #sooma-profile-dialog .sooma-profile-dialog-row-1 {
   padding: 0.75rem;
   display: grid;
-  grid-template: "profile-image identity identity" 1fr "profile-image settings upgrade" min-content/min-content 1fr;
+  grid-template: "profile-image identity identity" 1fr "profile-image settings upgrade" min-content / min-content 1fr;
   gap: 0 0.75rem;
 }
 body.task-xcalendar > #layout > #layout-menu #taskmenu #sooma-profile-dialog .sooma-profile-dialog-row-1 #sooma-profile-dialog-identity {
@@ -22434,7 +22434,7 @@ body.task-xcalendar > #layout > #layout-menu #localmenu {
   grid-area: localmenu;
   background-color: var(--color-layout-header-localmenu-background);
   display: grid;
-  grid-template: "action-buttons mailtoolbar searchbar" 1fr/min-content minmax(0, 1fr) min-content;
+  grid-template: "action-buttons mailtoolbar searchbar" 1fr / min-content minmax(0, 1fr) min-content;
 }
 body.task-xcalendar > #layout > #layout-menu #localmenu .action-buttons {
   display: inline-flex;
@@ -22855,7 +22855,7 @@ body.task-xcalendar > #layout #layout-list .messagelist tr td.selection {
 }
 body.task-xcalendar > #layout #layout-list .messagelist tr td.subject {
   display: grid;
-  grid-template: "from date" 1fr "subject subject" 1fr/1fr min-content;
+  grid-template: "from date" 1fr "subject subject" 1fr / 1fr min-content;
 }
 body.task-xcalendar > #layout #layout-list .messagelist tr td.subject .fromto {
   grid-area: from;
@@ -23018,7 +23018,7 @@ body.task-xcalendar > #layout #layout-content .calendar-content-header {
 }
 body.task-xcalendar > #layout #xcalendar-app {
   display: grid;
-  grid-template: "content sidebar" auto/18rem 1fr;
+  grid-template: "content sidebar" auto / 18rem 1fr;
   --color-xcalendar-current-day-background: var(--color-highlight-background);
   --color-xcalendar-current-day-foreground: var(--color-highlight-foreground);
 }
@@ -23396,7 +23396,7 @@ body.task-xcalendar > #layout #xcalendar-app #event-edit table.propform > tbody 
 body.task-elasticlogs:not(.task-login):not(.task-xcalendar):not(:has(#layout-list)) > #layout {
   --column-width-content: 1fr;
   display: grid;
-  grid-template: "menu   " 8rem "content" auto/var(--column-width-sidebar);
+  grid-template: "menu   " 8rem "content" auto / var(--column-width-sidebar);
   width: 100vw;
   height: 100vh;
   overflow: hidden;
@@ -23406,7 +23406,7 @@ body.task-elasticlogs:not(.task-login):not(.task-xcalendar):not(:has(#layout-lis
   height: 100%;
   grid-area: menu;
   display: grid;
-  grid-template: "logo       taskmenu  " 4.625rem "localmenu  localmenu " 1fr/228px minmax(0, 1fr);
+  grid-template: "logo       taskmenu  " 4.625rem "localmenu  localmenu " 1fr / 228px minmax(0, 1fr);
 }
 body.task-elasticlogs:not(.task-login):not(.task-xcalendar):not(:has(#layout-list)) > #layout #layout-menu .popover-header {
   display: flex;
@@ -23522,7 +23522,7 @@ body.task-elasticlogs:not(.task-login):not(.task-xcalendar):not(:has(#layout-lis
 body.task-elasticlogs:not(.task-login):not(.task-xcalendar):not(:has(#layout-list)) > #layout #layout-menu #taskmenu #sooma-profile-dialog .sooma-profile-dialog-row-1 {
   padding: 0.75rem;
   display: grid;
-  grid-template: "profile-image identity identity" 1fr "profile-image settings upgrade" min-content/min-content 1fr;
+  grid-template: "profile-image identity identity" 1fr "profile-image settings upgrade" min-content / min-content 1fr;
   gap: 0 0.75rem;
 }
 body.task-elasticlogs:not(.task-login):not(.task-xcalendar):not(:has(#layout-list)) > #layout #layout-menu #taskmenu #sooma-profile-dialog .sooma-profile-dialog-row-1 #sooma-profile-dialog-identity {
@@ -23614,7 +23614,7 @@ body.task-elasticlogs:not(.task-login):not(.task-xcalendar):not(:has(#layout-lis
   grid-area: localmenu;
   background-color: var(--color-layout-header-localmenu-background);
   display: grid;
-  grid-template: "action-buttons mailtoolbar searchbar" 1fr/min-content minmax(0, 1fr) min-content;
+  grid-template: "action-buttons mailtoolbar searchbar" 1fr / min-content minmax(0, 1fr) min-content;
 }
 body.task-elasticlogs:not(.task-login):not(.task-xcalendar):not(:has(#layout-list)) > #layout #layout-menu #localmenu .action-buttons {
   display: inline-flex;
@@ -23962,7 +23962,7 @@ body.task-elasticlogs:not(.task-login):not(.task-xcalendar):not(:has(#layout-lis
 body.task-elasticlogs:not(.task-login):not(.task-xcalendar):not(:has(#layout-list)) > #layout #elasticlogs-sender-recipient-fields {
   display: block grid;
   margin-right: auto;
-  grid-template: "fromto-label fromto-label" min-content "fromto-input fromto-input" min-content "date-from-label date-to-label" min-content "date-from-input date-to-input" min-content "submit-button submit-button" min-content/min-content min-content;
+  grid-template: "fromto-label fromto-label" min-content "fromto-input fromto-input" min-content "date-from-label date-to-label" min-content "date-from-input date-to-input" min-content "submit-button submit-button" min-content / min-content min-content;
   gap: 1em;
 }
 body.task-elasticlogs:not(.task-login):not(.task-xcalendar):not(:has(#layout-list)) > #layout #elasticlogs-sender-recipient-fields label[for=elasticlogs-sender-recipient] {
@@ -24251,7 +24251,7 @@ body.task-settings.action-plugin-managesieve-vacation:not(.task-login):not(.task
 body.task-settings.action-plugin-managesieve-save:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > div.row,
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > div.row {
   display: grid;
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   grid-template-columns: subgrid;
 }
 body.task-settings.action-plugin-managesieve-vacation:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > #rules,
@@ -24270,7 +24270,7 @@ body.task-settings.action-plugin-managesieve-save:not(.task-login):not(.task-xca
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > fieldset:has(> #actions),
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > #rules {
   display: grid;
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   grid-template-columns: subgrid;
 }
 body.task-settings.action-plugin-managesieve-vacation:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > fieldset:has(> #actions) > #actions, body.task-settings.action-plugin-managesieve-vacation:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > fieldset:has(> #actions) > fieldset, body.task-settings.action-plugin-managesieve-vacation:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > #rules > #actions, body.task-settings.action-plugin-managesieve-vacation:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > #rules > fieldset,
@@ -24283,7 +24283,7 @@ body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-x
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > #rules > #actions,
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > #rules > fieldset {
   display: grid;
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   grid-template-columns: subgrid;
 }
 body.task-settings.action-plugin-managesieve-vacation:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > fieldset:has(> #actions) > #actions > .actionrow,
@@ -24308,7 +24308,7 @@ body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-x
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > #rules > fieldset > .actionrow,
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > #rules > fieldset > .rulerow {
   display: grid;
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   grid-template-columns: subgrid;
 }
 body.task-settings.action-plugin-managesieve-vacation:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > fieldset:has(> #actions) > #actions > .actionrow > table,
@@ -24333,7 +24333,7 @@ body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-x
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > #rules > fieldset > .actionrow > table,
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > #rules > fieldset > .rulerow > table {
   display: grid;
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   grid-template-columns: subgrid;
 }
 body.task-settings.action-plugin-managesieve-vacation:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > fieldset:has(> #actions) > #actions > .actionrow > table > tbody,
@@ -24358,7 +24358,7 @@ body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-x
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > #rules > fieldset > .actionrow > table > tbody,
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > #rules > fieldset > .rulerow > table > tbody {
   display: grid;
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   grid-template-columns: subgrid;
 }
 body.task-settings.action-plugin-managesieve-vacation:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > fieldset:has(> #actions) > #actions > .actionrow > table > tbody > tr,
@@ -24383,7 +24383,7 @@ body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-x
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > #rules > fieldset > .actionrow > table > tbody > tr,
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=filterform] > #rules > fieldset > .rulerow > table > tbody > tr {
   display: grid;
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   grid-template-columns: subgrid;
   margin-bottom: 0.5rem;
 }
@@ -24942,7 +24942,7 @@ body.task-settings.action-plugin-managesieve-vacation:not(.task-login):not(.task
 body.task-settings.action-plugin-managesieve-save:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=vacationform] > fieldset,
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=vacationform] > fieldset {
   display: grid;
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   grid-template-columns: subgrid;
   margin-top: 1rem;
   margin-bottom: 1rem;
@@ -24960,27 +24960,27 @@ body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-x
 body.task-settings.action-plugin-managesieve-vacation:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=vacationform] > fieldset > legend,
 body.task-settings.action-plugin-managesieve-save:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=vacationform] > fieldset > legend,
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=vacationform] > fieldset > legend {
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
 }
 body.task-settings.action-plugin-managesieve-vacation:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=vacationform] > fieldset > table,
 body.task-settings.action-plugin-managesieve-save:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=vacationform] > fieldset > table,
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=vacationform] > fieldset > table {
   display: grid;
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   grid-template-columns: subgrid;
 }
 body.task-settings.action-plugin-managesieve-vacation:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=vacationform] > fieldset > table > tbody,
 body.task-settings.action-plugin-managesieve-save:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=vacationform] > fieldset > table > tbody,
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=vacationform] > fieldset > table > tbody {
   display: grid;
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   grid-template-columns: subgrid;
 }
 body.task-settings.action-plugin-managesieve-vacation:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=vacationform] > fieldset > table > tbody > tr,
 body.task-settings.action-plugin-managesieve-save:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=vacationform] > fieldset > table > tbody > tr,
 body.task-settings.action-plugin-managesieve-action:not(.task-login):not(.task-xcalendar) div.formcontent:has(> form[name=filterform], form[name=vacationform]) form[name=vacationform] > fieldset > table > tbody > tr {
   display: grid;
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   grid-template-columns: subgrid;
   margin-bottom: 0.5rem;
 }
@@ -25059,7 +25059,7 @@ body > .ui-widget-overlay {
 }
 .ui-dialog .ui-dialog-titlebar {
   display: block grid;
-  grid-template: "title close" auto/1fr min-content;
+  grid-template: "title close" auto / 1fr min-content;
   background: var(--color-layout-header-localmenu-background);
   color: hsl(from var(--color-layout-header-localmenu-background) h s calc(l * 15));
 }
@@ -25467,7 +25467,7 @@ body.task-login #messagestack {
 }
 .formcontent button:hover,
 .propform button:hover {
-  background-color: rgb(from var(--color-btn-secondary-background) r g b/0.5);
+  background-color: rgb(from var(--color-btn-secondary-background) r g b / 0.5);
 }
 .formcontent button.mainaction,
 .propform button.mainaction {
@@ -25911,7 +25911,7 @@ div.formcontent:has(> .form-group.row) select {
   text-align: center;
   text-rendering: auto;
   width: var(--fa-width, 1.25em);
-  content: "\f183";
+  content: "\f007";
   vertical-align: middle;
 }
 
@@ -26998,7 +26998,7 @@ body.task-mail.action-preview #layout-content a:not(.extwin):not(.headers-summar
 }
 body.task-mail.action-preview #message-header:not(:has(.details-view)) {
   display: grid;
-  grid-template: "subject" 1fr "date" 1fr/1fr;
+  grid-template: "subject" 1fr "date" 1fr / 1fr;
 }
 body.task-mail.action-preview #message-header:not(:has(.details-view)) .subject {
   grid-area: subject;
@@ -27025,7 +27025,7 @@ body.task-mail.action-preview #message-header:not(:has(.details-view)) .header .
 body.task-mail.action-preview #message-header:has(.details-view) > .header {
   width: 100%;
   display: grid;
-  grid-template: "picture headers" 1fr/min-content 1fr;
+  grid-template: "picture headers" 1fr / min-content 1fr;
   padding-left: 1.5rem;
   padding-right: 1.5rem;
   padding-top: 1rem;
@@ -27311,7 +27311,7 @@ body.task-mail.action-show #layout-content .menu a:not(.extwin):not(.headers-sum
 }
 body.task-mail.action-show #message-header:not(:has(.details-view)) {
   display: grid;
-  grid-template: "subject" 1fr "date" 1fr/1fr;
+  grid-template: "subject" 1fr "date" 1fr / 1fr;
 }
 body.task-mail.action-show #message-header:not(:has(.details-view)) .subject {
   grid-area: subject;
@@ -27352,7 +27352,7 @@ body.task-mail.action-show #message-header:not(:has(.details-view)) .header .hea
 body.task-mail.action-show #message-header:has(.details-view) > .header {
   width: 100%;
   display: grid;
-  grid-template: "picture headers" 1fr/min-content 1fr;
+  grid-template: "picture headers" 1fr / min-content 1fr;
   padding-left: 1.5rem;
   padding-right: 1.5rem;
   padding-top: 1rem;
@@ -27640,7 +27640,7 @@ body.task-mail.action-print #layout-content .menu a:not(.extwin):not(.headers-su
 }
 body.task-mail.action-print #message-header:not(:has(.details-view)) {
   display: grid;
-  grid-template: "subject" 1fr "date" 1fr/1fr;
+  grid-template: "subject" 1fr "date" 1fr / 1fr;
 }
 body.task-mail.action-print #message-header:not(:has(.details-view)) .subject {
   grid-area: subject;
@@ -27667,7 +27667,7 @@ body.task-mail.action-print #message-header:not(:has(.details-view)) .header .he
 body.task-mail.action-print #message-header:has(.details-view) > .header {
   width: 100%;
   display: grid;
-  grid-template: "picture headers" 1fr/min-content 1fr;
+  grid-template: "picture headers" 1fr / min-content 1fr;
   padding-left: 1.5rem;
   padding-right: 1.5rem;
   padding-top: 1rem;
@@ -28241,7 +28241,7 @@ form.nexus #nexus-customer-info {
 }
 form.nexus #nexus-customer-info label {
   display: grid;
-  grid-template: "label input" 1fr/10rem 1fr;
+  grid-template: "label input" 1fr / 10rem 1fr;
   font-size: 1rem;
   margin-bottom: 0.5rem;
   position: relative;
@@ -28278,7 +28278,7 @@ form.nexus #nexus-payment-method .radio-group {
 }
 form.nexus #nexus-payment-method .radio-group label {
   display: grid;
-  grid-template: "label" 1fr "image" 60px/1fr;
+  grid-template: "label" 1fr "image" 60px / 1fr;
   padding: 1rem;
   margin: 1rem 1rem 1rem 1px;
   min-width: 10rem;
@@ -28541,6 +28541,32 @@ label .help-tip {
   width: 3em;
 }
 
+#rcmKSearchpane {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  max-width: 400px !important;
+}
+#rcmKSearchpane li {
+  position: relative;
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+  padding-left: 2.5rem;
+  padding-right: 1rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+#rcmKSearchpane li i.icon {
+  display: block;
+  position: absolute;
+  left: 1rem;
+}
+#rcmKSearchpane li.group i.icon::before {
+  content: "\f0c0" !important;
+}
+#rcmKSearchpane li:hover, #rcmKSearchpane li.selected {
+  background-color: rgba(from var(--color-main) r g b / 0.1);
+}
+
 body.domain-webmail-oa-pt.task-login > #layout,
 body.domain-webmail-oa-sooma-com.task-login > #layout {
   max-width: none;
@@ -28548,7 +28574,7 @@ body.domain-webmail-oa-sooma-com.task-login > #layout {
   margin-bottom: 0;
   padding: 0;
   display: grid;
-  grid-template: "logo form" 1fr/50vw 50vw;
+  grid-template: "logo form" 1fr / 50vw 50vw;
   background-color: #fafafa;
   background-image: url("/skins/sooma/images/logos/oa.svg");
   background-repeat: no-repeat;
@@ -28587,7 +28613,7 @@ body.domain-webmail-oa-sooma-com.task-login > #layout > #layout-content a.forgot
 @media (max-width: 600px) {
   body.domain-webmail-oa-pt.task-login > #layout,
   body.domain-webmail-oa-sooma-com.task-login > #layout {
-    grid-template: "form form" 1fr/50vw 50vw;
+    grid-template: "form form" 1fr / 50vw 50vw;
   }
 }
 

@@ -1,0 +1,27 @@
+@use "../fontawesome/fa";
+@use "../global/mixins";
+#rcmKSearchpane {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    max-width: 400px !important;
+    li {
+        position: relative;
+        padding-top: 0.2rem;
+        padding-bottom: 0.2rem;
+        padding-left: 2.5rem;
+        padding-right: 1rem;
+        line-height: 1.4;
+        cursor: pointer;
+        i.icon {
+            display: block;
+            position: absolute;
+            left: 1rem;
+        }
+        &.group i.icon::before {
+          content: fa.fa-content(fa.$var-users) !important;
+        }
+        &:hover,&.selected {
+            background-color: rgba(from var(--color-main) r g b / 0.1);
+        }
+    }
+}

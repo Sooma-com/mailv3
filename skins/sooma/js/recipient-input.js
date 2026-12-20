@@ -31,6 +31,11 @@ window.sergiosgc.callOnLoad(function () {
             this.topElement.addEventListener("click", this.onRecipientClick.bind(this));
             this.userInput.form.addEventListener("submit", this.onSubmit.bind(this));
             this.userInput.addEventListener("change", this.parseRecipients.bind(this));
+            // Roundcube core's autocomplete. Core binds it to the original
+            // field by name in init_messageform_inputs(), but that field is
+            // hidden behind this widget, so bind it to the visible input.
+            // Must be a jQuery object (core calls .keydown()/.attr() on it).
+            if (window.rcmail) rcmail.init_address_input_events($(this.userInput));
         }
         onSubmit() {
             this.parseRecipients();
@@ -135,4 +140,14 @@ window.sergiosgc.callOnLoad(function () {
     document.documentElement.queryElements("css:*[data-recipient-input]").forEach(function (element) {
         if (element.form) new RecipientInput(element);
     });
+    // When an autocomplete suggestion (or an expanded group) is inserted,
+    // core writes "Name <email>, " into the input and fires a jQuery-only
+    // 'change' that native addEventListener("change") handlers don't see,
+    // so turn the inserted text into recipient chips here.
+    if (window.rcmail) {
+        rcmail.addEventListener("autocomplete_insert", function (e) {
+            const input = e.field && (e.field.jquery ? e.field[0] : e.field);
+            if (input && input.recipientInput) input.recipientInput.parseRecipients();
+        });
+    }
 });

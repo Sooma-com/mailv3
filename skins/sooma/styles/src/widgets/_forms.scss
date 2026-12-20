@@ -285,7 +285,7 @@ div.formcontent:has(> .form-group.row) {
 
     &>i.icon::before {
       @include fa.fa-icon();
-      content: fa.fa-content(fa.$var-person);
+      content: fa.fa-content(fa.$var-user);
       vertical-align: middle;
 
     }
