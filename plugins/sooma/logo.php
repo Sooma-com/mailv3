@@ -28,7 +28,7 @@ if ($rcmail->config->get('sooma_skin')
 }
 
 // Output the logo image
-$logo_path = dirname(__FILE__) . '/img/oa.png';
+$logo_path = dirname(__FILE__) . '/img/default.png';
 if (file_exists($logo_path)) {
     readfile($logo_path);
 } else {
