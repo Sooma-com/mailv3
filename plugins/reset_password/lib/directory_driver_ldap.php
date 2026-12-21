@@ -81,4 +81,23 @@ class reset_password_directory_ldap implements reset_password_directory_driver {
             ($search_result[$this->ldap_config['payment_active_attribute']] ?? "TRUE") === "TRUE",
         ];
     }
+    public function save_recovery_contacts(string $username, string $domain, ?string $recovery_email, ?string $recovery_phone): void {
+        $search_result = $this->ldap_search($this->ldap_config['user_query'], [ 'login' => $username, 'domain' => $domain, 'email' => $username . '@' . $domain ]);
+        if (empty($search_result) || empty($search_result['dn'])) throw new \Exception(sprintf('Account %s@%s not found', $username, $domain));
+        $replace = [];
+        $delete = [];
+        foreach ([
+            $this->ldap_config['recovery_email_attribute'] => $recovery_email,
+            $this->ldap_config['recovery_phone_attribute'] => $recovery_phone,
+        ] as $attribute => $value) {
+            if (!$attribute) throw new \Exception('Recovery contact LDAP attributes are not configured');
+            if ($value !== null) {
+                $replace[$attribute] = [$value];
+            } else if (isset($search_result[$attribute])) {
+                $delete[$attribute] = [];
+            }
+        }
+        if ($replace && !\ldap_mod_replace($this->ldap(), $search_result['dn'], $replace)) throw new \Exception(sprintf('Error updating recovery contacts: %s', ldap_error($this->ldap())));
+        if ($delete && !\ldap_mod_del($this->ldap(), $search_result['dn'], $delete)) throw new \Exception(sprintf('Error clearing recovery contacts: %s', ldap_error($this->ldap())));
+    }
 }

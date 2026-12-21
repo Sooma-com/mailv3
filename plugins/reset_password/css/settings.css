@@ -1,0 +1,5 @@
+/* Settings menu icon (Elastic: FontAwesome "user-shield") */
+#settings-menu li.password-recovery > a:before,
+.listing li.password-recovery > a:before {
+    content: "\f505";
+}

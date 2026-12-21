@@ -19,4 +19,15 @@ $labels['password_restriction_nonalpha'] = 'A password deve conter pelo menos um
 $labels['password_changed'] = 'Password alterada com sucesso';
 $labels['return_to_login'] = 'Voltar à página de login';
 
-
+$labels['password_recovery'] = 'Recuperação de password';
+$labels['password_recovery_hint'] = 'Estes contactos são usados para lhe enviar um código de recuperação caso se esqueça da password.';
+$labels['recovery_email'] = 'Email de recuperação';
+$labels['recovery_phone'] = 'Telemóvel de recuperação';
+$labels['phone_placeholder'] = '912345678';
+$labels['current_password'] = 'Password atual';
+$messages['recovery_contact_required'] = 'É necessário pelo menos um contacto de recuperação (email ou telemóvel).';
+$messages['invalid_recovery_email'] = 'O email de recuperação é inválido.';
+$messages['recovery_email_same_as_account'] = 'O email de recuperação deve ser diferente do endereço desta conta.';
+$messages['invalid_recovery_phone'] = 'O número de telemóvel de recuperação é inválido.';
+$messages['invalid_current_password'] = 'A password atual está incorreta.';
+$messages['error_loading'] = 'Não foi possível carregar os contactos de recuperação.';
