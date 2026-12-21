@@ -1,6 +1,9 @@
 @use "../fontawesome/fa" as fa;
 
 .listing {
+  &.folderlist.iconized li a::before {
+    margin-right: 1rem;
+  }
   &.folderlist {
     padding-bottom: 2rem;
     padding-left: 1rem;

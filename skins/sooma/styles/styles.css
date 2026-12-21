@@ -26364,6 +26364,9 @@ div.formcontent:has(> .form-group.row) select {
   background-color: var(--color-popupmenu-hover-background);
 }
 
+.listing.folderlist.iconized li a::before {
+  margin-right: 1rem;
+}
 .listing.folderlist {
   padding-bottom: 2rem;
   padding-left: 1rem;
